@@ -1,13 +1,140 @@
 # NAME: 自定义分流(QX-ZDY)
-# DESC: 自用补充规则，仅做「兜底直连」：放在 [filter_remote] 最后一条
+# DESC: 自用补充规则。国内大厂全域直连包 + 少量自用域名；放在 [filter_remote] 最后一条
 # UPDATED: 2026-11-30
-# NOTE: 规则行自带 policy；需要压过广告库 reject 的，请改用 host 类型并写进 [filter_local]
+# NOTE: 广告库(Cats-Team AdRules, 216794 条)全部是 host-suffix reject，且没有任何父域级拉黑；
+#       所以下面的 host-suffix direct 对「库中未列出的子域」全部生效，库中已列出的广告/统计子域仍走 reject。
+#       若需压过库里的 reject，只能改用 host 类型并写进 [filter_local]（类型优先级 host > host-suffix）。
 #
+# ── 腾讯 / 微信 ──
 host-suffix, qq.com, direct
 host-suffix, tencent.com, direct
 host-suffix, gtimg.cn, direct
 host-suffix, qpic.cn, direct
+host-suffix, tencent-cloud.net, direct
+host-suffix, weixin.com, direct
+host-suffix, weixinbridge.com, direct
+host-suffix, qqmail.com, direct
+host-suffix, tenpay.com, direct
+host-suffix, tencentmusic.com, direct
+host-suffix, kugou.com, direct
+host-suffix, kuwo.cn, direct
+
+# ── 阿里 / 蚂蚁 ──
+host-suffix, alipay.com, direct
+host-suffix, taobao.com, direct
+host-suffix, tmall.com, direct
+host-suffix, alicdn.com, direct
+host-suffix, aliyun.com, direct
+host-suffix, aliyuncs.com, direct
+host-suffix, dingtalk.com, direct
+host-suffix, alibabachengdun.com, direct
+host-suffix, 1688.com, direct
+host-suffix, ele.me, direct
+host-suffix, youku.com, direct
+host-suffix, amap.com, direct
+host-suffix, autonavi.com, direct
+host-suffix, fliggy.com, direct
+host-suffix, mybank.cn, direct
+host-suffix, uc.cn, direct
+host-suffix, ucweb.com, direct
+
+# ── 字节 / 抖音 ──
+host-suffix, bytedance.com, direct
+host-suffix, snssdk.com, direct
+host-suffix, douyin.com, direct
+host-suffix, douyinpic.com, direct
+host-suffix, douyinvod.com, direct
+host-suffix, toutiao.com, direct
+host-suffix, ixigua.com, direct
+host-suffix, feishu.cn, direct
+host-suffix, volces.com, direct
+host-suffix, byteimg.com, direct
+host-suffix, xiaohongshu.com, direct
+
+# ── 百度 ──
 host-suffix, baidu.com, direct
+host-suffix, bdstatic.com, direct
+host-suffix, bcebos.com, direct
+host-suffix, baidubce.com, direct
+
+# ── 电商 ──
+host-suffix, jd.com, direct
+host-suffix, 360buyimg.com, direct
+host-suffix, jdcloud.com, direct
+host-suffix, pinduoduo.com, direct
+host-suffix, yangkeduo.com, direct
+host-suffix, pddpic.com, direct
+host-suffix, suning.com, direct
+host-suffix, vip.com, direct
+
+# ── 本地生活 / 房产 ──
+host-suffix, meituan.com, direct
+host-suffix, meituan.net, direct
+host-suffix, dianping.com, direct
+host-suffix, sankuai.com, direct
+host-suffix, 58.com, direct
+host-suffix, anjuke.com, direct
+host-suffix, ke.com, direct
+host-suffix, lianjia.com, direct
+
+# ── 出行 ──
+host-suffix, ctrip.com, direct
+host-suffix, qunar.com, direct
+host-suffix, xiaojukeji.com, direct
+host-suffix, 12306.cn, direct
+
+# ── 手机 / 硬件 ──
+host-suffix, mi.com, direct
+host-suffix, miui.com, direct
+host-suffix, xiaomi.com, direct
+host-suffix, mi-img.com, direct
+host-suffix, huawei.com, direct
+host-suffix, vmall.com, direct
+host-suffix, hicloud.com, direct
+host-suffix, honor.com, direct
+
+# ── 内容 / 媒体 ──
+host-suffix, 163.com, direct
+host-suffix, 126.com, direct
+host-suffix, netease.com, direct
+host-suffix, youdao.com, direct
+host-suffix, sina.com.cn, direct
+host-suffix, sinaimg.cn, direct
+host-suffix, weibo.com, direct
+host-suffix, weibo.cn, direct
+host-suffix, weibocdn.com, direct
+host-suffix, zhihu.com, direct
+host-suffix, douban.com, direct
+host-suffix, iqiyi.com, direct
+host-suffix, mgtv.com, direct
+host-suffix, ximalaya.com, direct
+host-suffix, kuaishou.com, direct
+host-suffix, gifshow.com, direct
+
+# ── 办公 / 工具 ──
+host-suffix, wps.cn, direct
+host-suffix, kingsoft.com, direct
+host-suffix, jianguoyun.com, direct
+
+# ── 政务 ──
+host-suffix, gov.cn, direct
+
+# ── 运营商 / 云 ──
+host-suffix, 10086.cn, direct
+host-suffix, 10010.com, direct
+host-suffix, 189.cn, direct
+host-suffix, ctyun.cn, direct
+
+# ── 支付 / 银行 ──
+host-suffix, unionpay.com, direct
+host-suffix, 95516.com, direct
+host-suffix, icbc.com.cn, direct
+host-suffix, ccb.com, direct
+host-suffix, abchina.com, direct
+host-suffix, boc.cn, direct
+host-suffix, cmbchina.com, direct
+
+# ── 自用其它 ──
 host-suffix, langge.uk, direct
 host-suffix, hanime1.me, 狮城节点
 host, stats.jpush.cn, direct
