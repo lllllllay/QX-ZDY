@@ -1,18 +1,15 @@
 # NAME: 自定义分流(QX-ZDY)
-# DESC: 自用补充规则：国内常见域名直连 + 少量定向与拦截
+# DESC: 自用补充规则，仅做「兜底直连」：必须排在 [filter_remote] 的最后一条，让广告/分流规则先匹配
 # UPDATED: 2026-11-30
-# 用法: filter_remote 引用 custom.list，规则行自带 policy，无需 force-policy
+# NOTE: 规则行自带 policy，引用时不要设 force-policy
 #
 host-suffix, qq.com, direct
 host-suffix, tencent.com, direct
 host-suffix, gtimg.cn, direct
 host-suffix, qpic.cn, direct
 host-suffix, baidu.com, direct
-host-suffix, 51.la, direct
 host-suffix, langge.uk, direct
 host-suffix, hanime1.me, 狮城节点
-host, gs-loc.apple.com, reject
-host, gs-loc-cn.apple.com, reject
 host, sdk.beizi.biz, direct
 host, stat.youpin.mi.com, direct
 host, stats.jpush.cn, direct
