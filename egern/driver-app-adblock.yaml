@@ -1,0 +1,54 @@
+---
+name: 司机端去广告（花小猪/喜行约车）
+description: 拦截花小猪司机端、喜行约车司机端的开屏、弹窗、首页活动广告位
+author: local
+
+mitm:
+  hostnames:
+    - "*.honghusaas.com"
+    - "*.hongyibo.com.cn"
+    - "*.xixingyueche.com"
+
+url_rewrites:
+  # 花小猪开屏/弹窗素材图（图片 CDN）：返回 1×1 透明 GIF
+  - match: "^https?://hh-cdn\\.honghusaas\\.com/zhunxing/banner/"
+    location: "http://reject-img/"
+  # 花小猪埋点追踪
+  - match: "^https?://adtrack\\.hongyibo\\.com\\.cn/"
+    location: "http://reject-200/"
+
+  # 喜行约车司机端：弹窗 / 活动候选接口（响应加密，200 空体）
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v2/user/driver/delivery/popup"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v1/opsx/content/queryHomeSignPopupFlag"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v1/driver/score/level/homePagePopupMsg"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v1/assets/driver/lift/queueApplyPopup"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v1/marketing/activity/home/list"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v1/marketing/driver/operation/list"
+    location: "http://reject-200/"
+  - match: "^https?://api2\\.xixingyueche\\.com/bos/api/v2/marketing/driver/operation/list"
+    location: "http://reject-200/"
+
+body_rewrites:
+  # 花小猪首页活动位：清空 banner 字段，保留 act_card 福利卡片
+  - response_jq:
+      match: "^https?://api\\.honghusaas\\.com/biz-api/v1/driver/dGetIndexActs/index"
+      filter: ".data.d_swan_startpage = [] | .data.d_swan_popup = [] | (.data.simple_banner //= {}).banner_list = [] | .data.banner_card = null"
+
+map_locals:
+  # 花小猪开屏：准星 startpage 空包络（避免解析失败回退本地缓存槽位）
+  - match: "^https?://api\\.honghusaas\\.com/biz-api/v1/driver/dGetExtraWindowInfo/index"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"errno":0,"errmsg":"success","data":{"d_swan_startpage":[]}}'
+  # 花小猪首页弹窗：swan popup 空包络
+  - match: "^https?://api\\.honghusaas\\.com/biz-api/v1/driver/dIndexPopup/index"
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"errno":0,"errmsg":"SUCCESS","data":{"d_swan_popup":[]}}'
